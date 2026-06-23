@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Test Hub — CD IELTS</title>
+<meta name="description" content="Practice IELTS Reading and Listening tests. Choose a test and start practicing now.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-hover: #f1f5f9;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-secondary: #64748b;
+  --accent: #2563eb;
+  --accent-light: #dbeafe;
+  --accent-dark: #1d4ed8;
+  --reading: #10b981;
+  --reading-light: #d1fae5;
+  --reading-dark: #059669;
+  --listening: #8b5cf6;
+  --listening-light: #ede9fe;
+  --listening-dark: #7c3aed;
+  --danger: #ef4444;
+  --shadow-sm: 0 1px 3px rgba(15,23,42,.06);
+  --shadow-md: 0 4px 16px rgba(15,23,42,.08);
+  --shadow-lg: 0 12px 40px rgba(15,23,42,.12);
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-hover: #334155;
+  --border: #334155;
+  --text: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --accent-light: #1e3a5f;
+  --reading-light: #064e3b;
+  --listening-light: #2e1065;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.2);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.25);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,.35);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background .3s, color .3s;
+}
+
+/* ===== HEADER ===== */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  transition: background .3s, border-color .3s;
+}
+.header-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.logo {
+  display: flex; align-items: center; gap: 0.7rem;
+  text-decoration: none; color: var(--text);
+}
+.logo-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #e11d48; color: #fff;
+  padding: 6px 12px; border-radius: 8px;
+  font-weight: 900; font-size: 0.95rem; letter-spacing: 0.06em;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(225,29,72,.25);
+}
+.logo-text {
+  font-size: 1.15rem; font-weight: 800; color: var(--text);
+  letter-spacing: -0.01em;
+}
+.logo-sub {
+  font-size: 0.78rem; font-weight: 600; color: var(--text-secondary);
+  margin-top: 1px;
+}
+.header-actions {
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.theme-toggle {
+  width: 40px; height: 40px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.05rem;
+  transition: background .2s, border-color .2s, transform .15s;
+}
+.theme-toggle:hover { background: var(--surface-hover); transform: scale(1.05); }
+.tg-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 10px;
+  background: #eff6ff; color: #0088cc;
+  border: 1px solid #dbeafe;
+  text-decoration: none; font-size: 1.1rem;
+  transition: background .2s, transform .15s, box-shadow .2s;
+}
+.tg-link:hover { background: #dbeafe; transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,136,204,.2); }
+[data-theme="dark"] .tg-link { background: #1e3a5f; border-color: #2563eb; color: #60a5fa; }
+
+/* ===== HERO ===== */
+.hero {
+  text-align: center;
+  padding: 3rem 1.5rem 1.5rem;
+  max-width: 800px; margin: 0 auto;
+}
+.hero h1 {
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  font-weight: 900; letter-spacing: -0.025em;
+  line-height: 1.15;
+  background: linear-gradient(135deg, var(--accent) 0%, #7c3aed 50%, #e11d48 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.6rem;
+}
+.hero p {
+  font-size: 1.05rem; color: var(--text-secondary);
+  font-weight: 500; line-height: 1.6;
+  max-width: 540px; margin: 0 auto;
+}
+
+/* ===== STATS BAR ===== */
+.stats-bar {
+  display: flex; justify-content: center; gap: 1.5rem;
+  padding: 1rem 1.5rem; flex-wrap: wrap;
+}
+.stat-chip {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.5rem 1rem; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border);
+  font-size: 0.85rem; font-weight: 700; color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: transform .15s;
+}
+.stat-chip:hover { transform: translateY(-1px); }
+.stat-chip i { font-size: 0.9rem; }
+.stat-chip.reading i { color: var(--reading); }
+.stat-chip.listening i { color: var(--listening); }
+
+/* ===== CONTROLS ===== */
+.controls {
+  max-width: 1200px; margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+}
+.search-box {
+  flex: 1; min-width: 200px; position: relative;
+}
+.search-box input {
+  width: 100%; padding: 0.7rem 1rem 0.7rem 2.6rem;
+  border: 1.5px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--text);
+  font-size: 0.92rem; font-weight: 500;
+  font-family: inherit;
+  outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.search-box input::placeholder { color: var(--text-secondary); }
+.search-box input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+.search-box i {
+  position: absolute; left: 0.95rem; top: 50%; transform: translateY(-50%);
+  color: var(--text-secondary); font-size: 0.9rem;
+}
+.filter-btn {
+  padding: 0.6rem 1.1rem; border-radius: 999px;
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 0.85rem; font-weight: 700;
+  cursor: pointer; font-family: inherit;
+  transition: all .2s; white-space: nowrap;
+}
+.filter-btn:hover { background: var(--surface-hover); }
+.filter-btn.active { border-color: var(--accent); background: var(--accent-light); color: var(--accent); }
+.filter-btn.active.reading { border-color: var(--reading); background: var(--reading-light); color: var(--reading-dark); }
+.filter-btn.active.listening { border-color: var(--listening); background: var(--listening-light); color: var(--listening-dark); }
+
+/* ===== GRID ===== */
+.test-grid {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0.5rem 1.5rem 3rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+.test-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.3rem 1.4rem 1.1rem;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .25s, border-color .2s;
+  display: flex; flex-direction: column; gap: 0.6rem;
+  position: relative; overflow: hidden;
+  text-decoration: none; color: var(--text);
+}
+.test-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  transition: height .2s;
+}
+.test-card.reading::before { background: linear-gradient(90deg, var(--reading), #34d399); }
+.test-card.listening::before { background: linear-gradient(90deg, var(--listening), #a78bfa); }
+.test-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+.test-card:hover::before { height: 4px; }
+.test-card.reading:hover { border-color: var(--reading); }
+.test-card.listening:hover { border-color: var(--listening); }
+
+.card-top {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 0.8rem;
+}
+.card-type {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 4px 10px; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  flex-shrink: 0;
+}
+.card-type.reading { background: var(--reading-light); color: var(--reading-dark); }
+.card-type.listening { background: var(--listening-light); color: var(--listening-dark); }
+.card-questions {
+  font-size: 0.78rem; font-weight: 600; color: var(--text-secondary);
+  display: inline-flex; align-items: center; gap: 0.3rem;
+}
+
+.card-title {
+  font-size: 1.05rem; font-weight: 800; color: var(--text);
+  line-height: 1.3; letter-spacing: -0.01em;
+}
+.card-desc {
+  font-size: 0.85rem; color: var(--text-secondary); font-weight: 500;
+  line-height: 1.45;
+}
+.card-tags {
+  display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.2rem;
+}
+.card-tag {
+  padding: 3px 8px; border-radius: 6px;
+  background: var(--surface-hover); border: 1px solid var(--border);
+  font-size: 0.72rem; font-weight: 700; color: var(--text-secondary);
+}
+.card-action {
+  display: flex; align-items: center; gap: 0.4rem;
+  margin-top: auto; padding-top: 0.5rem;
+  font-size: 0.88rem; font-weight: 700;
+  transition: gap .2s;
+}
+.test-card.reading .card-action { color: var(--reading-dark); }
+.test-card.listening .card-action { color: var(--listening-dark); }
+.test-card:hover .card-action { gap: 0.7rem; }
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center; padding: 3rem 1rem;
+  color: var(--text-secondary);
+}
+.empty-state i { font-size: 2.5rem; margin-bottom: 1rem; opacity: 0.4; }
+.empty-state h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; color: var(--text); }
+.empty-state p { font-size: 0.9rem; }
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center; padding: 2rem 1.5rem;
+  font-size: 0.82rem; color: var(--text-secondary); font-weight: 500;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.footer a { color: var(--accent); text-decoration: none; font-weight: 700; }
+.footer a:hover { text-decoration: underline; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.test-card { animation: fadeInUp .4s ease both; }
+.test-card:nth-child(1) { animation-delay: .03s; }
+.test-card:nth-child(2) { animation-delay: .06s; }
+.test-card:nth-child(3) { animation-delay: .09s; }
+.test-card:nth-child(4) { animation-delay: .12s; }
+.test-card:nth-child(5) { animation-delay: .15s; }
+.test-card:nth-child(6) { animation-delay: .18s; }
+.test-card:nth-child(7) { animation-delay: .21s; }
+.test-card:nth-child(8) { animation-delay: .24s; }
+.test-card:nth-child(9) { animation-delay: .27s; }
+.test-card:nth-child(10) { animation-delay: .30s; }
+.test-card:nth-child(n+11) { animation-delay: .33s; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .header-inner { padding: 0.8rem 1rem; }
+  .hero { padding: 2rem 1rem 1rem; }
+  .controls { padding: 0.75rem 1rem; }
+  .test-grid { padding: 0.5rem 1rem 2rem; grid-template-columns: 1fr; }
+  .stats-bar { gap: 0.8rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <span class="logo-badge">IELTS</span>
+      <div>
+        <div class="logo-text">Test Hub</div>
+        <div class="logo-sub">CD IELTS Practice</div>
+      </div>
+    </a>
+    <div class="header-actions">
+      <a href="https://t.me/CDIELTSsources" target="_blank" rel="noopener" class="tg-link" title="Telegram Channel">
+        <i class="fab fa-telegram-plane"></i>
+      </a>
+      <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>IELTS Practice Tests</h1>
+  <p>Choose a Reading or Listening test below and start practicing. All tests are timed and scored automatically.</p>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-chip reading"><i class="fas fa-book-open"></i> <span id="readingCount">0</span> Reading Tests</div>
+  <div class="stat-chip listening"><i class="fas fa-headphones"></i> <span id="listeningCount">0</span> Listening Tests</div>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <div class="search-box">
+    <i class="fas fa-search"></i>
+    <input type="text" id="searchInput" placeholder="Search tests…" autocomplete="off">
+  </div>
+  <button class="filter-btn active" data-filter="all" id="filterAll">All</button>
+  <button class="filter-btn reading" data-filter="reading" id="filterReading"><i class="fas fa-book-open"></i> Reading</button>
+  <button class="filter-btn listening" data-filter="listening" id="filterListening"><i class="fas fa-headphones"></i> Listening</button>
+</div>
+
+<!-- TEST GRID -->
+<div class="test-grid" id="testGrid"></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>CD IELTS Practice Hub &middot; Built with ❤️ &middot; <a href="https://t.me/CDIELTSsources" target="_blank">@CDIELTSsources</a></p>
+</footer>
+
+<script>
+/*
+ * ============================
+ *  TEST DATABASE
+ * ============================
+ *  To add a new test, just add an object to the array below.
+ *  Fields:
+ *    title    — Display name shown on the card
+ *    type     — "reading" or "listening"
+ *    file     — Path to the HTML file (relative to this index.html)
+ *    desc     — Short description (optional)
+ *    tags     — Array of tag strings (optional), e.g. ["Cambridge 21", "Academic"]
+ *    questions — Number of questions (optional, default 40)
+ */
+const TESTS = [
+  // ═══════════════════════════════════════
+  //  READING TESTS
+  // ═══════════════════════════════════════
+  {
+    title: "Cambridge 21 — Test 1 (Full)",
+    type: "reading",
+    file: "reading/Cambridge 21 Test 1 - Full Reading Test.html",
+    desc: "Full Academic Reading test with all 3 passages and 40 questions.",
+    tags: ["Cambridge 21", "Academic", "Full Test"],
+    questions: 40
+  },
+  {
+    title: "CD IELTS Reading — Test 12",
+    type: "reading",
+    file: "reading/CD_IELTS_Reading_Test (12).html",
+    desc: "Academic Reading practice with note completion, TFNG, and matching.",
+    tags: ["CD IELTS", "Academic"],
+    questions: 40
+  },
+  {
+    title: "CD IELTS Reading — Test 13",
+    type: "reading",
+    file: "reading/CD_IELTS_Reading_Test (13).html",
+    desc: "Academic Reading practice covering multiple question types.",
+    tags: ["CD IELTS", "Academic"],
+    questions: 40
+  },
+  {
+    title: "CD IELTS Reading — Test 16",
+    type: "reading",
+    file: "reading/CD_IELTS_Reading_Test (16).html",
+    desc: "Full Reading test with summary completion, MCQ, and matching.",
+    tags: ["CD IELTS", "Academic"],
+    questions: 40
+  },
+  {
+    title: "CD IELTS Reading — Test 17",
+    type: "reading",
+    file: "reading/CD_IELTS_Reading_Test (17).html",
+    desc: "Full Reading test with multiple passage types and question styles.",
+    tags: ["CD IELTS", "Academic"],
+    questions: 40
+  },
+  {
+    title: "CD IELTS Reading — Drag & Drop",
+    type: "reading",
+    file: "reading/CD_IELTS_Reading_Test_v3_DragDrop.html",
+    desc: "Reading test with interactive drag-and-drop question format.",
+    tags: ["CD IELTS", "Interactive"],
+    questions: 40
+  },
+  {
+    title: "Reading — Business Cards, Decision Fatigue & Termites",
+    type: "reading",
+    file: "reading/CD_IELTS_Reading_BusinessCards_DecisionFatigue_Termites (1).html",
+    desc: "Three passages: Business Cards, Decision Fatigue, and Termites.",
+    tags: ["CD IELTS", "Academic"],
+    questions: 40
+  },
+  {
+    title: "Volume 9 — Test 2",
+    type: "reading",
+    file: "reading/vol 9 test 2 - renamed (1).html",
+    desc: "Reading practice from Volume 9, Test 2.",
+    tags: ["Volume 9"],
+    questions: 40
+  },
+  {
+    title: "Volume 9 — Test 3",
+    type: "reading",
+    file: "reading/vol_9_test_3_NEW_FIXED.html",
+    desc: "Reading practice from Volume 9, Test 3.",
+    tags: ["Volume 9"],
+    questions: 40
+  },
+  {
+    title: "Volume 9 — Test 5",
+    type: "reading",
+    file: "reading/vol 9 test 5 (2).html",
+    desc: "Reading practice from Volume 9, Test 5.",
+    tags: ["Volume 9"],
+    questions: 40
+  },
+  {
+    title: "Volume 9 — Test 6",
+    type: "reading",
+    file: "reading/vol 9 test 6.html",
+    desc: "Reading practice from Volume 9, Test 6.",
+    tags: ["Volume 9"],
+    questions: 40
+  },
+  {
+    title: "Volume 9 — Test 7",
+    type: "reading",
+    file: "reading/vol 9 test 7.html",
+    desc: "Reading practice from Volume 9, Test 7.",
+    tags: ["Volume 9"],
+    questions: 40
+  },
+
+  // ═══════════════════════════════════════
+  //  LISTENING TESTS
+  // ═══════════════════════════════════════
+  {
+    title: "Listening Mock 1 (New)",
+    type: "listening",
+    file: "listening/Mock_1_new.html",
+    desc: "Full Listening mock with embedded audio — 4 sections, 40 questions.",
+    tags: ["Mock", "Full Test"],
+    questions: 40
+  },
+  {
+    title: "Listening Mock 2 (New)",
+    type: "listening",
+    file: "listening/New  mock 2.html",
+    desc: "Full Listening mock test with auto-grading.",
+    tags: ["Mock", "Full Test"],
+    questions: 40
+  },
+  {
+    title: "Listening Mock 3 (New)",
+    type: "listening",
+    file: "listening/New mock 3.html",
+    desc: "Full Listening mock test with 4 sections.",
+    tags: ["Mock", "Full Test"],
+    questions: 40
+  },
+  {
+    title: "Listening Mock 1",
+    type: "listening",
+    file: "listening/New mock 1.html",
+    desc: "Full Listening mock with varied question types.",
+    tags: ["Mock", "Full Test"],
+    questions: 40
+  },
+  {
+    title: "Listening Mock 2",
+    type: "listening",
+    file: "listening/mock_2_new__1_.html",
+    desc: "Full Listening mock test with embedded audio.",
+    tags: ["Mock", "Full Test"],
+    questions: 40
+  },
+  {
+    title: "Listening Mock 3",
+    type: "listening",
+    file: "listening/mock_3_new (3).html",
+    desc: "Full Listening mock test.",
+    tags: ["Mock", "Full Test"],
+    questions: 40
+  },
+  {
+    title: "Listening Mock 4",
+    type: "listening",
+    file: "listening/mock_4_new (1).html",
+    desc: "Full Listening mock test.",
+    tags: ["Mock", "Full Test"],
+    questions: 40
+  },
+  {
+    title: "Listening Mock 5",
+    type: "listening",
+    file: "listening/Mock_5_new.html",
+    desc: "Full Listening mock test.",
+    tags: ["Mock", "Full Test"],
+    questions: 40
+  },
+  {
+    title: "Listening Mock 6",
+    type: "listening",
+    file: "listening/Mock_6_new.html",
+    desc: "Full Listening mock test.",
+    tags: ["Mock", "Full Test"],
+    questions: 40
+  },
+  {
+    title: "Listening Mock 7",
+    type: "listening",
+    file: "listening/mock_7_new.html",
+    desc: "Full Listening mock test.",
+    tags: ["Mock", "Full Test"],
+    questions: 40
+  },
+  {
+    title: "Listening Mock 8",
+    type: "listening",
+    file: "listening/mock_8_new.html",
+    desc: "Full Listening mock test.",
+    tags: ["Mock", "Full Test"],
+    questions: 40
+  },
+  {
+    title: "Listening Mock 9",
+    type: "listening",
+    file: "listening/mock_9_new.html",
+    desc: "Full Listening mock test.",
+    tags: ["Mock", "Full Test"],
+    questions: 40
+  },
+  {
+    title: "Full Listening Mock (Extended)",
+    type: "listening",
+    file: "listening/Full Listenening Mock (2).html",
+    desc: "Extended full Listening mock test.",
+    tags: ["Mock", "Extended"],
+    questions: 40
+  },
+  {
+    title: "Real Exam — Full Listening",
+    type: "listening",
+    file: "listening/Real exam Full Listening.html",
+    desc: "A real IELTS exam-style full Listening test.",
+    tags: ["Real Exam", "Full Test"],
+    questions: 40
+  },
+  {
+    title: "CD IELTS Listening Sources",
+    type: "listening",
+    file: "listening/@CDIELTSsources (3).html",
+    desc: "Listening practice from CD IELTS sources collection.",
+    tags: ["CD IELTS"],
+    questions: 40
+  },
+  {
+    title: "The Seahorse — Listening",
+    type: "listening",
+    file: "listening/The seahorse.html",
+    desc: "Listening practice — The Seahorse topic.",
+    tags: ["Topic Practice"],
+    questions: 40
+  },
+  {
+    title: "Volume 9 — Listening Test 2",
+    type: "listening",
+    file: "listening/vol 9 test 2 final.html",
+    desc: "Listening test from Volume 9, Test 2.",
+    tags: ["Volume 9"],
+    questions: 40
+  },
+  {
+    title: "Volume 9 — Listening Test 3",
+    type: "listening",
+    file: "listening/vol_9_test_3(2) (2).html",
+    desc: "Listening test from Volume 9, Test 3.",
+    tags: ["Volume 9"],
+    questions: 40
+  },
+  {
+    title: "Volume 9 — Listening Test 4",
+    type: "listening",
+    file: "listening/vol_9_test_4_l (2).html",
+    desc: "Listening test from Volume 9, Test 4.",
+    tags: ["Volume 9"],
+    questions: 40
+  },
+];
+
+// ===== STATE =====
+let activeFilter = 'all';
+let searchQuery = '';
+
+// ===== RENDER =====
+function renderTests() {
+  const grid = document.getElementById('testGrid');
+  const filtered = TESTS.filter(t => {
+    if (activeFilter !== 'all' && t.type !== activeFilter) return false;
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      const haystack = (t.title + ' ' + (t.desc || '') + ' ' + (t.tags || []).join(' ')).toLowerCase();
+      if (!haystack.includes(q)) return false;
+    }
+    return true;
+  });
+
+  // Update counts
+  document.getElementById('readingCount').textContent = TESTS.filter(t => t.type === 'reading').length;
+  document.getElementById('listeningCount').textContent = TESTS.filter(t => t.type === 'listening').length;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        <i class="fas fa-search"></i>
+        <h3>No tests found</h3>
+        <p>Try a different search term or filter.</p>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((t, i) => {
+    const typeLabel = t.type === 'reading' ? 'Reading' : 'Listening';
+    const typeIcon = t.type === 'reading' ? 'fa-book-open' : 'fa-headphones';
+    const qs = t.questions || 40;
+    const tagsHtml = (t.tags || []).map(tag => `<span class="card-tag">${tag}</span>`).join('');
+    return `
+      <a href="${t.file}" class="test-card ${t.type}" style="animation-delay:${Math.min(i * 0.03, 0.33).toFixed(2)}s">
+        <div class="card-top">
+          <span class="card-type ${t.type}"><i class="fas ${typeIcon}"></i> ${typeLabel}</span>
+          <span class="card-questions"><i class="fas fa-list-ol"></i> ${qs} Qs</span>
+        </div>
+        <div class="card-title">${t.title}</div>
+        ${t.desc ? `<div class="card-desc">${t.desc}</div>` : ''}
+        ${tagsHtml ? `<div class="card-tags">${tagsHtml}</div>` : ''}
+        <div class="card-action">Start Test <i class="fas fa-arrow-right"></i></div>
+      </a>`;
+  }).join('');
+}
+
+// ===== FILTER BUTTONS =====
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    renderTests();
+  });
+});
+
+// ===== SEARCH =====
+document.getElementById('searchInput').addEventListener('input', e => {
+  searchQuery = e.target.value;
+  renderTests();
+});
+
+// ===== DARK MODE =====
+const themeToggle = document.getElementById('themeToggle');
+function setTheme(dark) {
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  themeToggle.innerHTML = dark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+  localStorage.setItem('ielts_hub_theme', dark ? 'dark' : 'light');
+}
+themeToggle.addEventListener('click', () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  setTheme(!isDark);
+});
+// Load saved theme
+const savedTheme = localStorage.getItem('ielts_hub_theme');
+if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+  setTheme(true);
+}
+
+// ===== INIT =====
+renderTests();
+</script>
+
+</body>
+</html>
